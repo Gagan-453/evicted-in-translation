@@ -13,7 +13,7 @@ step() {   # name, analyze-dir, analyze-args, runner args...
   name=$1; adir=$2; aargs=$3; shift 3
   echo "[$(date +%T)] START $name" | tee -a $LOG
   for i in $(seq 1 400); do
-    "$@" --max-new-items ${CHUNK:-100} >> results/phase3/$name.log 2>&1
+    "$@" --max-new-items ${CHUNK:-100} --slow-exit ${SLOW:-120} >> results/phase3/$name.log 2>&1
     rc=$?
     [ $rc -eq 0 ] && { echo "[$(date +%T)] DONE $name" | tee -a $LOG; break; }
     [ $rc -ne 3 ] && { echo "[$(date +%T)] FAILED $name rc=$rc" | tee -a $LOG; tail -5 results/phase3/$name.log >> $LOG; return; }

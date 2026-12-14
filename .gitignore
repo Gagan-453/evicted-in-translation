@@ -8,6 +8,5 @@ __pycache__/
 data/
 results/raw/*/prompts.json
 
-# run logs and in-progress Phase 3 output (committed once the runs finish)
+# run logs
 *.log
-results/phase3/

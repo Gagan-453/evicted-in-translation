@@ -148,6 +148,9 @@ def main():
     ap.add_argument("--n-items", type=int, default=None)
     ap.add_argument("--max-new-items", type=int, default=None)
     ap.add_argument("--build-only", action="store_true")
+    ap.add_argument("--slow-exit", type=float, default=None,
+                    help="exit with code 3 (restart) when an item other than the first takes longer than this many "
+                         "seconds: on a 24 GB machine a swapped-out model recovers fastest in a fresh process")
     args = ap.parse_args()
     cfg = load_config(args.config, dict(s.split("=", 1) for s in args.set))
     set_seed(cfg["seed"])
@@ -320,7 +323,10 @@ def main():
             if dev.type == "mps":
                 torch.mps.empty_cache()
             n_new += 1
-            if args.max_new_items and n_new >= args.max_new_items:
+            slow = args.slow_exit and n_new > 1 and dt > args.slow_exit
+            if slow:
+                print(f"item took {dt:.0f}s > {args.slow_exit}s: restarting the process", flush=True)
+            if slow or (args.max_new_items and n_new >= args.max_new_items):
                 R.ctrl.close()
                 fout.close()
                 sys.exit(3)
