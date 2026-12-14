@@ -1,0 +1,33 @@
+Mean target-passage recall (fraction of target tokens kept, mean over layers x KV heads)
+
+lang                    eng_Latn  hin_Deva  tam_Taml  tel_Telu
+cond            budget                                        
+chunkkv_c10@w32 0.2        0.609     0.370     0.316     0.295
+chunkkv_c10@wq  0.2        0.659     0.473     0.419     0.385
+random          0.2        0.200     0.200     0.200     0.200
+snapkv_k7@w32   0.2        0.588     0.354     0.305     0.287
+snapkv_k7@wq    0.2        0.639     0.448     0.396     0.367
+
+
+Among items correct with the full cache (non-random conditions pooled): share LOST by target-recall quintile
+
+lang            eng_Latn  hin_Deva  tam_Taml  tel_Telu
+rbin                                                  
+(0.142, 0.298]       NaN     0.126     0.170     0.229
+(0.298, 0.385]     0.000     0.118     0.142     0.154
+(0.385, 0.48]      0.028     0.099     0.101     0.127
+(0.48, 0.605]      0.049     0.034     0.105     0.071
+(0.605, 0.999]     0.014     0.000     0.050     0.160
+
+
+Logistic regression, lost ~ lang dummies (+ target recall, per 0.1), items correct at full cache;
+if the Telugu coefficient shrinks when recall is added, recall mediates the Telugu penalty.
+
+chunkkv_c10@w32 @0.2 [lang only] const=-3.16±0.60  hin_Deva=+1.33±0.72  tam_Taml=+1.83±0.72  tel_Telu=+2.35±0.70
+chunkkv_c10@w32 @0.2 [lang + recall] const=-1.71±1.25  hin_Deva=+0.77±0.84  tam_Taml=+1.18±0.86  tel_Telu=+1.66±0.86  recall_x10=-0.25±0.20
+chunkkv_c10@wq @0.2 [lang only] const=-4.89±1.39  hin_Deva=+1.83±1.54  tam_Taml=+2.31±1.52  tel_Telu=+2.39±1.52
+chunkkv_c10@wq @0.2 [lang + recall] const=-4.63±2.22  hin_Deva=+1.75±1.62  tam_Taml=+2.21±1.64  tel_Telu=+2.28±1.67  recall_x10=-0.04±0.27
+snapkv_k7@w32 @0.2 [lang only] const=-2.70±0.49  hin_Deva=+0.78±0.64  tam_Taml=+1.21±0.64  tel_Telu=+1.47±0.63
+snapkv_k7@w32 @0.2 [lang + recall] const=-1.65±1.25  hin_Deva=+0.38±0.78  tam_Taml=+0.73±0.82  tel_Telu=+0.96±0.83  recall_x10=-0.18±0.21
+snapkv_k7@wq @0.2 [lang only] const=-5.59±1.96  hin_Deva=+2.74±2.06  tam_Taml=+3.01±2.06  tel_Telu=+3.27±2.04
+snapkv_k7@wq @0.2 [lang + recall] const=-5.22±2.68  hin_Deva=+2.63±2.13  tam_Taml=+2.87±2.16  tel_Telu=+3.12±2.17  recall_x10=-0.06±0.29
