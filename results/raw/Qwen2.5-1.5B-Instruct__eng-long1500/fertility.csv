@@ -1,0 +1,2 @@
+model,lang,doc_tokens_mean,words_mean,fertility,frac_multi_token_words,max_tokens_per_word,words_touched_per_10tok_chunk,whole_words_per_10tok_chunk,prompt_tokens_mean
+Qwen/Qwen2.5-1.5B-Instruct [eng-long1500],eng_Latn,1501.05,1189.6,1.261810692669805,0.175731338264963,11,8.129434064737211,7.7265434101375465,1537.05

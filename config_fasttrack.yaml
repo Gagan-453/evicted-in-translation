@@ -1,0 +1,32 @@
+# FAST TRACK (go/no-go): Gemma-3-4B-it, Belebele long-context only, 25% budget, one prefill per item.
+seed: 1234
+
+model:
+  name: google/gemma-3-4b-it      # gated: needs HF access
+  path: null
+  dtype: bfloat16
+  device: auto
+  attn_implementation: sdpa
+  prefill_chunk: 512              # small chunks keep SDPA temporaries small (24 GB unified memory)
+
+data:
+  languages: [eng_Latn, hin_Deva, tam_Taml, tel_Telu]
+  tasks: [belebele]
+  n_items: 100
+  k_ref_lang: tel_Telu           # K distractors chosen so Telugu contexts are ~target tokens
+  target_ctx_tokens: 5000
+
+eviction:
+  budgets: [0.25]
+  window: 32
+  snapkv_kernel: 7
+  chunk_size: 10
+  word_chunk_words: 8
+  random_seeds: [0]
+  conditions: [snapkv_k7, snapkv_kscaled, chunkkv_c10, chunkkv_cscaled, random]
+
+decode:
+  entity_max_new_tokens: 64
+
+output:
+  dir: results/fasttrack

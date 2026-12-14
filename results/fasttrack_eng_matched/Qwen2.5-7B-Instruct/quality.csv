@@ -1,0 +1,7 @@
+lang,task,metric,cond,budget,n,score,drop,lo,hi,frag,fertility
+eng_Latn,belebele,correct,full,1.0,100,0.87,0.0,0.0,0.0,,1.2571572074334505
+eng_Latn,belebele,correct,chunkkv_c10,0.2,100,0.87,0.0,-0.07,0.07,0.03505809235807734,1.2571572074334505
+eng_Latn,belebele,correct,chunkkv_cscaled,0.2,100,0.87,0.0,-0.07,0.07,0.03505809235807734,1.2571572074334505
+eng_Latn,belebele,correct,random,0.2,100,0.53,-0.34,-0.44,-0.24,0.3776354985503415,1.2571572074334505
+eng_Latn,belebele,correct,snapkv_k7,0.2,100,0.78,-0.09,-0.16,-0.03,0.053502186675013934,1.2571572074334505
+eng_Latn,belebele,correct,snapkv_kscaled,0.2,100,0.78,-0.09,-0.16,-0.03,0.053502186675013934,1.2571572074334505

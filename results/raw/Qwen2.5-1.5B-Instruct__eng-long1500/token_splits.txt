@@ -1,0 +1,14 @@
+Token pieces shown as text[offset]. A piece repeated in adjacent tokens means one
+character was split across byte-level tokens. ␣ = leading space.
+
+=== eng_Latn ===
+'to'                          1 tok | ␣to
+'said.'                       2 tok | ␣said | .
+'just'                        1 tok | ␣just
+'in'                          1 tok | ␣in
+'density,'                    2 tok | ␣density | ,
+'cured,'                      2 tok | ␣cured | ,
+'in'                          1 tok | ␣in
+'members'                     1 tok | ␣members
+'solicitors'                  2 tok | ␣solic | itors
+'crashed,'                    2 tok | ␣crashed | ,

@@ -1,0 +1,32 @@
+# Phase 3: go/no-go checks. Same pipeline as the Phase 2 confirm run (prefill once, masked re-encode,
+# budget = fraction of passage tokens). Runs override data.items / eviction.grid / output.dir via --set.
+seed: 1234
+
+model:
+  name: Qwen/Qwen2.5-7B-Instruct
+  path: ~/fieldmind-build/hf/Qwen2.5-7B-Instruct
+  dtype: bfloat16
+  device: auto
+  prefill_chunk: 512
+  chat: true
+
+data:
+  languages: [eng_Latn, hin_Deva, tam_Taml, tel_Telu]
+  tasks: [belebele]
+  source_items: results/fasttrack_confirm/Qwen2.5-7B-Instruct/items.json
+  items: file              # file = source items as is; matched = length-matched contexts
+  n_items: 300
+  target_ctx_tokens: 2500  # matched mode only
+
+eviction:
+  window: 32               # used only by the Phase 2 Runner constructor
+  snapkv_kernel: 7
+  chunk_size: 10
+  grid: [snapkv_k7@w32@0.2, chunkkv_c10@w32@0.2, random@w32@0.2]
+  recall_only: []
+
+decode:
+  entity_max_new_tokens: 64
+
+output:
+  dir: results/phase3/B_matched

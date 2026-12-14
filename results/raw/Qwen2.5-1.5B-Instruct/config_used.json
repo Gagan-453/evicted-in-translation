@@ -1,0 +1,78 @@
+{
+ "seed": 1234,
+ "model": {
+  "name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dtype": "bfloat16",
+  "device": "auto",
+  "attn_implementation": "eager"
+ },
+ "data": {
+  "dataset": "openlanguagedata/flores_plus",
+  "splits": [
+   "devtest",
+   "dev"
+  ],
+  "languages": [
+   "eng_Latn",
+   "hin_Deva",
+   "ben_Beng",
+   "tam_Taml",
+   "tel_Telu",
+   "mal_Mlym"
+  ],
+  "n_docs": 20,
+  "target_tokens_max_lang": 1500,
+  "question": {
+   "eng_Latn": "Summarize the text above.",
+   "hin_Deva": "ऊपर दिए गए पाठ का सारांश लिखिए।",
+   "ben_Beng": "উপরের লেখাটির সারসংক্ষেপ লিখুন।",
+   "tam_Taml": "மேலே உள்ள உரையைச் சுருக்கமாக எழுதுங்கள்.",
+   "tel_Telu": "పై పాఠ్యాన్ని సంక్షిప్తంగా వివరించండి.",
+   "mal_Mlym": "മുകളിലുള്ള വാചകം സംഗ്രഹിക്കുക."
+  },
+  "use_chat_template": true
+ },
+ "eviction": {
+  "budgets": [
+   0.25,
+   0.5,
+   0.75
+  ],
+  "snapkv": {
+   "window": 32,
+   "pool_kernel": 7,
+   "keep_window": true
+  },
+  "h2o": {
+   "recent_ratio": 0.5
+  },
+  "streamingllm": {
+   "n_sink": 4
+  },
+  "chunkkv": {
+   "chunk_sizes": [
+    3,
+    5,
+    10,
+    20
+   ],
+   "word_chunk_sizes": [
+    1,
+    2,
+    5
+   ]
+  },
+  "random_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "query_chunk": 256
+ },
+ "output": {
+  "dir": "results",
+  "data_dir": "data"
+ }
+}

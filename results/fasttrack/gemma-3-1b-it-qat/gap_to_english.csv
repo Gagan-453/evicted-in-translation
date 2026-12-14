@@ -1,0 +1,7 @@
+task,metric,budget,lang,pair,gap_standard,gap_scaled
+belebele,correct,0.25,hin_Deva,snapkv_k7,-0.04,-0.019999999999999997
+belebele,correct,0.25,tam_Taml,snapkv_k7,0.02,0.02
+belebele,correct,0.25,tel_Telu,snapkv_k7,0.04,-0.01
+belebele,correct,0.25,hin_Deva,chunkkv_c10,0.03,0.010000000000000002
+belebele,correct,0.25,tam_Taml,chunkkv_c10,0.07,0.04
+belebele,correct,0.25,tel_Telu,chunkkv_c10,0.06,0.02

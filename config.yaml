@@ -1,0 +1,50 @@
+# Phase 1: word fragmentation under KV-cache eviction. No quality evaluation.
+seed: 1234
+
+model:
+  # Debug with the 1.5B model, then run the real experiment on the largest model that fits.
+  # Any HF causal LM whose attention module calls a module-level `eager_attention_forward`
+  # (Qwen2, Llama, Gemma2/3, Mistral in transformers 5.x) works.
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  path: null               # optional local dir with the same weights (e.g. ~/fieldmind-build/hf/Qwen2.5-7B-Instruct)
+  dtype: bfloat16          # weights; all scoring math is done in float32
+  device: auto             # auto -> cuda > mps > cpu
+  attn_implementation: eager
+
+data:
+  dataset: openlanguagedata/flores_plus   # gated on HF: requires accepting the terms
+  splits: [devtest, dev]                  # sentences taken in id order; dev only if devtest runs out
+  languages: [eng_Latn, hin_Deva, ben_Beng, tam_Taml, tel_Telu, mal_Mlym]
+  n_docs: 20
+  # Docs are built from the same consecutive sentences in every language; we add sentences until
+  # the highest-fertility language (under the current tokenizer) reaches this many tokens.
+  target_tokens_max_lang: 1500
+  question:   # appended after the document so SnapKV has an observation window
+    eng_Latn: "Summarize the text above."
+    hin_Deva: "ऊपर दिए गए पाठ का सारांश लिखिए।"
+    ben_Beng: "উপরের লেখাটির সারসংক্ষেপ লিখুন।"
+    tam_Taml: "மேலே உள்ள உரையைச் சுருக்கமாக எழுதுங்கள்."
+    tel_Telu: "పై పాఠ్యాన్ని సంక్షిప్తంగా వివరించండి."
+    mal_Mlym: "മുകളിലുള്ള വാചകം സംഗ്രഹിക്കുക."
+  use_chat_template: true
+
+eviction:
+  budgets: [0.25, 0.50, 0.75]        # fraction of DOCUMENT tokens kept
+  snapkv:
+    window: 32                       # last W query positions of the whole prompt
+    pool_kernel: 7                   # max-pool kernel for the pooled variant
+    keep_window: true                # doc tokens inside the window are always kept (as in SnapKV)
+  h2o:
+    recent_ratio: 0.5                # half of the budget = most recent doc tokens, half = heavy hitters
+  streamingllm:
+    n_sink: 4                        # sinks = first 4 positions of the sequence
+  chunkkv:                           # ChunkKV (NeurIPS 2025): whole chunks ranked by summed SnapKV score
+    chunk_sizes: [3, 5, 10, 20]      # fixed-size token chunks
+    word_chunk_sizes: [1, 2, 5]      # chunks of W whole words (token size varies by language)
+  random_seeds: [0, 1, 2, 3, 4]
+  query_chunk: 256                   # rows of the attention matrix scored at once (memory knob)
+
+output:
+  dir: results
+  data_dir: data
+  tag: ""                            # optional run tag (e.g. control runs); appended to the model name

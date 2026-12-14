@@ -1,0 +1,13 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# FLORES+ asks that its text not be re-hosted in plain text (benchmark contamination); keep it local
+data/
+results/raw/*/prompts.json
+
+# run logs and in-progress Phase 3 output (committed once the runs finish)
+*.log
+results/phase3/

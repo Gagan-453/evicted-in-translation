@@ -1,0 +1,31 @@
+# Phase 2: quality under one-shot KV eviction (Belebele long-context MCQ + entity copy).
+seed: 1234
+
+model:
+  name: google/gemma-3-4b-it      # gated: needs HF access (see PHASE2 notes); Qwen2.5-7B for continuity
+  path: null                      # local dir with the same weights, e.g. ~/fieldmind-build/hf/Qwen2.5-7B-Instruct
+  dtype: bfloat16
+  device: auto
+  attn_implementation: sdpa       # we never build full attention matrices; window scores via hook
+  prefill_chunk: 512              # small chunks keep SDPA temporaries small (24 GB unified memory)
+
+data:
+  languages: [eng_Latn, hin_Deva, ben_Beng, tam_Taml, tel_Telu, mal_Mlym]
+  n_items: 150
+  k_ref_lang: tel_Telu           # K distractors chosen so this language's context is ~target tokens
+  target_ctx_tokens: 5000
+  flores_split_for_fertility: devtest
+
+eviction:
+  budgets: [0.25, 0.50]           # fraction of ALL prompt tokens kept (forced tokens count toward it)
+  window: 32                      # SnapKV observation window (last W prompt tokens)
+  snapkv_kernel: 7
+  chunk_size: 10
+  word_chunk_words: 8             # ~ ChunkKV C=10's span in English (10 / 1.29 tokens per word)
+  random_seeds: [0, 1, 2]
+
+decode:
+  entity_max_new_tokens: 64
+
+output:
+  dir: results/phase2
