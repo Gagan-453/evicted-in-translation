@@ -1,6 +1,8 @@
 # Phase 3: go/no-go checks for the Telugu KV-eviction penalty
 
-This file is updated after each step. **Status (2026-12-15 03:00): B done. C/D (with A) running; E, F, G queued.**
+**Status: STOPPED on 2026-12-15 at the user's decision; the project is not being pursued further.**
+B is complete. C/D stopped partway (English, Hindi and Tamil done; Telugu at 22/300; raw rows in `phase3/CD_window/`,
+not analyzed). E, F and G were never run.
 
 ## Setup
 
